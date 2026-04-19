@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Zane</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    max-width: 700px;
+    padding: 20px;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+#text {
+    font-size: 20px;
+    line-height: 1.8;
+    min-height: 120px;
+    border-right: 2px solid rgba(255,255,255,0.7);
+    display: inline-block;
+    padding-right: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { border-color: rgba(255,255,255,0.7); }
+    50% { border-color: transparent; }
+    100% { border-color: rgba(255,255,255,0.7); }
+}
+
+.start {
+    margin-top: 30px;
+    font-size: 16px;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.start:hover {
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Zane</h1>
+    <div id="text"></div>
+    <div class="start" onclick="startTyping()">点一下，我有话想说</div>
+</div>
+
+<script>
+const lines = [
+    "我想了很久，要不要把这些话说出来。",
+    "不是因为我不在乎，",
+    "是因为我怕说出来，会显得我很在意。",
+    "",
+    "但我确实在意。",
+    "",
+    "你不说话的时候，",
+    "气氛会变得很安静，",
+    "安静到我开始反复想，是不是我哪里做错了。",
+    "",
+    "我不是想吵架，",
+    "我只是希望，",
+    "我们可以好好说话。",
+    "",
+    "哪怕你生气，",
+    "哪怕你不开心，",
+    "也别用沉默对我。",
+    "",
+    "我可以改，",
+    "但我需要知道为什么。",
+    "",
+    "我不想猜你，",
+    "我想靠近你。"
+];
+
+let index = 0;
+let charIndex = 0;
+let started = false;
+const speed = 50;
+const textElement = document.getElementById("text");
+
+function typeLine() {
+    if (index < lines.length) {
+        if (charIndex < lines[index].length) {
+            textElement.innerHTML += lines[index].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeLine, speed);
+        } else {
+            textElement.innerHTML += "<br>";
+            index++;
+            charIndex = 0;
+            setTimeout(typeLine, 400);
+        }
+    }
+}
+
+function startTyping() {
+    if (started) return;
+    started = true;
+    document.querySelector(".start").style.display = "none";
+    typeLine();
+}
+</script>
+
+</body>
+</html>
